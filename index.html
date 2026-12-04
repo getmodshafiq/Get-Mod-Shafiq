@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download AI Song Separator & AI Noise Reducer</title>
+  <title>Get Mod Shafiq - APK Downloads</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,48 +15,56 @@
     body {
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       background: #090d16;
       color: #e6edf3;
-      padding: 20px;
+      padding: 24px 18px 60px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     .card {
       width: 100%;
-      max-width: 420px;
       background: #101827;
       border: 1px solid #1f2d46;
       border-radius: 16px;
-      padding: 28px 22px;
+      padding: 22px 18px;
       text-align: center;
       box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
     }
 
     .badge {
       display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       color: #00ff88;
       background: rgba(0, 255, 136, 0.1);
       border: 1px solid rgba(0, 255, 136, 0.28);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     h1 {
-      font-size: 21px;
+      font-size: 19px;
       line-height: 1.35;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: #ffffff;
     }
 
     .desc {
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.45;
       color: #9fb0c8;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .meta {
@@ -64,7 +72,7 @@
       border: 1px solid #1a263b;
       border-radius: 10px;
       padding: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
       font-size: 13px;
       color: #c8d4e3;
       text-align: left;
@@ -87,61 +95,71 @@
       color: #06110b;
       font-weight: 700;
       font-size: 15px;
-      padding: 14px 18px;
+      padding: 13px 16px;
       border-radius: 12px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-      opacity: 0.92;
-    }
-
-    .ad-box {
+    .ad-section {
+      width: 100%;
+      max-width: 440px;
       margin-top: 18px;
-      min-height: 50px;
+      background: #101827;
+      border: 1px solid #1f2d46;
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 70px;
     }
 
-    .note {
-      margin-top: 14px;
-      font-size: 12px;
+    .ad-label {
+      font-size: 11px;
       color: #7d90ab;
-      line-height: 1.45;
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">VERSION V1.00 • DIRECT APK</div>
-    <h1>AI Song Separator &amp; AI Noise Reducer</h1>
-    <p class="desc">
-      Vocal separation aur background noise reduction ke liye direct Android APK download karein.
-    </p>
+  <div class="wrap" id="downloads-container"></div>
 
-    <div class="meta">
-      <div><span>File:</span> Ai.Song.Separator.Ai.Noise.Reducer.apk</div>
-      <div><span>Size:</span> 19.7 MB</div>
-      <div><span>Source:</span> GitHub Release V1.00</div>
-    </div>
-
-    <a
-      class="btn"
-      href="https://github.com/getmodshafiq/Get-Mod-Shafiq/releases/download/V1.00/Ai.Song.Separator.Ai.Noise.Reducer.apk"
-      download="Ai.Song.Separator.Ai.Noise.Reducer.apk"
-    >
-      Download APK (19.7 MB)
-    </a>
-
-    <div class="ad-box">
-      <script async="async" data-cfasync="false" src="https://bicea.org/21/cb243f6ec9317a374bd0c8f8c3488ec9"></script>
-      <div id="container-cb243f6ec9317a374bd0c8f8c3488ec9"></div>
-    </div>
-
-    <p class="note">
-      Install karte waqt phone mein <strong>Install unknown apps</strong> permission allow karein.
-    </p>
+  <!-- Native Banner Container -->
+  <div class="ad-section">
+    <div class="ad-label">SPONSORED</div>
+    <script async="async" data-cfasync="false" src="https://bicea.org/21/cb243f6ec9317a374bd0c8f8c3488ec9"></script>
+    <div id="container-cb243f6ec9317a374bd0c8f8c3488ec9"></div>
   </div>
 
+  <!-- Social Bar Script -->
   <script data-cfasync="false" src="https://bicea.org/14/5de69b7606bb451552f779f2c6b8d0f3"></script>
+
+  <script>
+    async function loadDownloads() {
+      const container = document.getElementById("downloads-container");
+      try {
+        const res = await fetch("./links.json?v=" + Date.now());
+        const items = await res.json();
+
+        container.innerHTML = items.map(item => `
+          <div class="card">
+            <div class="badge">${item.version || "DIRECT APK"}</div>
+            <h1>${item.title}</h1>
+            <p class="desc">Direct Android APK download karein.</p>
+            <div class="meta">
+              <div><span>File:</span> ${item.file || "app.apk"}</div>
+              <div><span>Size:</span> ${item.size || "N/A"}</div>
+              <div><span>Source:</span> ${item.source || "Direct Link"}</div>
+            </div>
+            <a class="btn" href="${item.url}" download="${item.file || ""}">
+              Download APK${item.size ? " (" + item.size + ")" : ""}
+            </a>
+          </div>
+        `).join("");
+      } catch (err) {
+        container.innerHTML = `<div class="card"><p class="desc">Links load karne mein masla aaya hai.</p></div>`;
+      }
+    }
+
+    loadDownloads();
+  </script>
 </body>
 </html>
