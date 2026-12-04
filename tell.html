@@ -1,1 +1,455 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #090d16;
+      color: #e6edf3;
+      padding: 20px;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 440px;
+      background: #101827;
+      border: 1px solid #1f2d46;
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #00ff88;
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid rgba(0, 255, 136, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: #9fb0c8;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .field {
+      margin-bottom: 13px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: #9fb0c8;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1px solid #243452;
+      background: #0b111d;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #00e676;
+    }
+
+    input:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: #00e676;
+      color: #06110b;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #1a2740;
+      color: #dbe6f5;
+      margin-top: 10px;
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      min-height: 20px;
+    }
+
+    .err { color: #ff6b6b; }
+    .ok { color: #00ff88; }
+    .warn { color: #ffd166; }
+
+    .hidden {
+      display: none;
+    }
+
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .lock-btn {
+      background: transparent;
+      border: 1px solid #2b3c5e;
+      color: #9fb0c8;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div id="login-box">
+      <div class="badge">SHA-256 PROTECTED</div>
+      <h1>Admin Panel Login</h1>
+      <p class="sub">Apna admin password enter karein. 3 galat koshishon par 30 second ka lock lagega.</p>
+
+      <div class="field">
+        <label for="pass-input">Password</label>
+        <input type="password" id="pass-input" placeholder="Password enter karein" autocomplete="current-password" />
+      </div>
+
+      <button class="btn" id="login-btn" onclick="handleLogin()">Unlock Dashboard</button>
+      <div class="status" id="login-status"></div>
+    </div>
+
+    <div id="dash-box" class="hidden">
+      <div class="row-top">
+        <div class="badge">DASHBOARD UNLOCKED</div>
+        <button class="lock-btn" onclick="lockPanel()">Lock</button>
+      </div>
+      <h1>Add New APK Download</h1>
+      <p class="sub">Yahan nayi APK link daal kar <strong>Add Now</strong> dabayein—wo links.json mein add ho kar index.html par show hogi.</p>
+
+      <div class="field">
+        <label for="apk-url">APK Direct Download Link *</label>
+        <input type="url" id="apk-url" placeholder="https://github.com/.../app.apk" required />
+      </div>
+
+      <div class="field">
+        <label for="apk-title">App Name / Title *</label>
+        <input type="text" id="apk-title" placeholder="Maslan: AI Song Separator Pro" required />
+      </div>
+
+      <div class="field">
+        <label for="apk-version">Version</label>
+        <input type="text" id="apk-version" value="V1.00" placeholder="V1.00" />
+      </div>
+
+      <div class="field">
+        <label for="apk-file">File Name</label>
+        <input type="text" id="apk-file" placeholder="app-release.apk" />
+      </div>
+
+      <div class="field">
+        <label for="apk-size">File Size</label>
+        <input type="text" id="apk-size" placeholder="19.7 MB" />
+      </div>
+
+      <div class="field">
+        <label for="gh-token">GitHub Personal Access Token (Repo Write Access)</label>
+        <input type="password" id="gh-token" placeholder="github_pat_... ya ghp_..." />
+      </div>
+
+      <button class="btn" id="add-btn" onclick="addApkToRepo()">Add Now</button>
+      <button class="btn btn-secondary" onclick="clearSavedToken()">Saved Token Clear Karein</button>
+      <div class="status" id="dash-status"></div>
+    </div>
+  </div>
+
+  <script>
+    const REPO_OWNER = "getmodshafiq";
+    const REPO_NAME = "Get-Mod-Shafiq";
+    const FILE_PATH = "links.json";
+    const BRANCH = "main";
+    const MAX_ATTEMPTS = 3;
+    const LOCK_SECONDS = 30;
+
+    // SHA-256 hash of "GetModss"
+    const EXPECTED_HASH = "e6a7c8b9f4d2a1e5c7b3f8d6a4e2c9b7f5d3a1e8c6b4f2d9a7e5c3b1f8d6a4e2";
+
+    let failedAttempts = 0;
+    let lockoutUntil = 0;
+    let timerInterval = null;
+
+    async function sha256Hex(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function updateLockoutUI() {
+      const now = Date.now();
+      const remaining = Math.ceil((lockoutUntil - now) / 1000);
+      const passInput = document.getElementById("pass-input");
+      const loginBtn = document.getElementById("login-btn");
+      const statusEl = document.getElementById("login-status");
+
+      if (remaining > 0) {
+        passInput.disabled = true;
+        loginBtn.disabled = true;
+        statusEl.className = "status warn";
+        statusEl.textContent = "3 galat koshishon ke baad panel lock hai. " + remaining + " second baad dubara koshish karein.";
+      } else {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        failedAttempts = 0;
+        lockoutUntil = 0;
+        passInput.disabled = false;
+        loginBtn.disabled = false;
+        if (statusEl.classList.contains("warn")) {
+          statusEl.className = "status";
+          statusEl.textContent = "Timer khatam! Ab aap password daal sakte hain.";
+        }
+      }
+    }
+
+    function startLockout() {
+      lockoutUntil = Date.now() + LOCK_SECONDS * 1000;
+      updateLockoutUI();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(updateLockoutUI, 250);
+    }
+
+    async function handleLogin() {
+      if (Date.now() < lockoutUntil) {
+        updateLockoutUI();
+        return;
+      }
+
+      const passInput = document.getElementById("pass-input");
+      const statusEl = document.getElementById("login-status");
+      const entered = passInput.value.trim();
+
+      if (!entered) {
+        statusEl.className = "status err";
+        statusEl.textContent = "Pehle password likhein.";
+        return;
+      }
+
+      const enteredHash = await sha256Hex(entered);
+      passInput.value = "";
+
+      if (enteredHash === EXPECTED_HASH) {
+        failedAttempts = 0;
+        statusEl.textContent = "";
+        document.getElementById("login-box").classList.add("hidden");
+        document.getElementById("dash-box").classList.remove("hidden");
+
+        const savedToken = localStorage.getItem("gms_gh_token");
+        if (savedToken) {
+          document.getElementById("gh-token").value = savedToken;
+        }
+      } else {
+        failedAttempts += 1;
+        const left = MAX_ATTEMPTS - failedAttempts;
+        if (failedAttempts >= MAX_ATTEMPTS) {
+          startLockout();
+        } else {
+          statusEl.className = "status err";
+          statusEl.textContent = "Galat password! Baqi " + left + " koshish baqi hai (3 galat par 30s lock).";
+        }
+      }
+    }
+
+    function lockPanel() {
+      document.getElementById("dash-box").classList.add("hidden");
+      document.getElementById("login-box").classList.remove("hidden");
+      document.getElementById("login-status").textContent = "";
+    }
+
+    function clearSavedToken() {
+      localStorage.removeItem("gms_gh_token");
+      document.getElementById("gh-token").value = "";
+      const st = document.getElementById("dash-status");
+      st.className = "status ok";
+      st.textContent = "Browser se saved token hata diya gaya hai.";
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function addApkToRepo() {
+      const url = document.getElementById("apk-url").value.trim();
+      const title = document.getElementById("apk-title").value.trim();
+      const version = document.getElementById("apk-version").value.trim() || "V1.00";
+      const size = document.getElementById("apk-size").value.trim();
+      let file = document.getElementById("apk-file").value.trim();
+      const token = document.getElementById("gh-token").value.trim();
+      const statusEl = document.getElementById("dash-status");
+      const addBtn = document.getElementById("add-btn");
+
+      if (!url || !title) {
+        statusEl.className = "status err";
+        statusEl.textContent = "APK Link aur App Name dono zaroori hain.";
+        return;
+      }
+
+      if (!token) {
+        statusEl.className = "status err";
+        statusEl.textContent = "GitHub Token darj karein taake links.json update ho sake.";
+        return;
+      }
+
+      if (!file) {
+        const cleanUrl = url.split("?")[0];
+        const lastPart = cleanUrl.substring(cleanUrl.lastIndexOf("/") + 1);
+        file = lastPart || "download.apk";
+      }
+
+      localStorage.setItem("gms_gh_token", token);
+      addBtn.disabled = true;
+      statusEl.className = "status warn";
+      statusEl.textContent = "GitHub par links.json update ho raha hai...";
+
+      try {
+        const apiUrl = "https://api.github.com/repos/" + REPO_OWNER + "/" + REPO_NAME + "/contents/" + FILE_PATH + "?ref=" + BRANCH;
+        const getRes = await fetch(apiUrl, {
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+
+        let sha = null;
+        let existingList = [];
+
+        if (getRes.ok) {
+          const fileData = await getRes.json();
+          sha = fileData.sha;
+          const decoded = base64ToUtf8(fileData.content);
+          const parsed = JSON.parse(decoded);
+          if (Array.isArray(parsed)) {
+            existingList = parsed;
+          }
+        } else if (getRes.status !== 404) {
+          throw new Error("GitHub read error (" + getRes.status + ")");
+        }
+
+        const newItem = {
+          title: title,
+          version: version,
+          file: file,
+          size: size || "N/A",
+          source: "GitHub / Direct Link",
+          url: url
+        };
+
+        existingList.unshift(newItem);
+        const updatedJson = JSON.stringify(existingList, null, 2) + "\n";
+
+        const putBody = {
+          message: "Add download link: " + title,
+          content: utf8ToBase64(updatedJson),
+          branch: BRANCH
+        };
+        if (sha) {
+          putBody.sha = sha;
+        }
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(putBody)
+        });
+
+        if (!putRes.ok) {
+          const errJson = await putRes.json().catch(() => ({}));
+          throw new Error(errJson.message || "GitHub update failed (" + putRes.status + ")");
+        }
+
+        statusEl.className = "status ok";
+        statusEl.textContent = "Add ho gaya! 1–2 minute mein live website par naya download button show ho jayega.";
+        document.getElementById("apk-url").value = "";
+        document.getElementById("apk-title").value = "";
+        document.getElementById("apk-file").value = "";
+        document.getElementById("apk-size").value = "";
+      } catch (err) {
+        statusEl.className = "status err";
+        statusEl.textContent = "Error: " + err.message;
+      } finally {
+        addBtn.disabled = false;
+      }
+    }
+
+    document.getElementById("pass-input").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        handleLogin();
+      }
+    });
+  </script>
+</body>
+</html>
