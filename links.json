@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Ai Song Separator & Ai Noise Reducer.apk",
+    "version": "V1.0.0",
+    "file": "app-one-v1.02.apk",
+    "size": "19.72 MB",
+    "source": "Direct Link",
+    "url": "https://example.com/downloads/app-one-v1.02.apk"
+  },
+  {
+    "title": "App Number 2 Name",
+    "version": "V2.10",
+    "file": "app-two-v2.10.apk",
+    "size": "18.2 MB",
+    "source": "GitHub Release",
+    "url": "https://example.com/downloads/app-two-v2.10.apk"
+  },
+  {
+    "title": "App Number 3 Name",
+    "version": "V1.00",
+    "file": "app-three-v1.00.apk",
+    "size": "31.0 MB",
+    "source": "MediaFire / Direct",
+    "url": "https://example.com/downloads/app-three-v1.00.apk"
+  }
+]
