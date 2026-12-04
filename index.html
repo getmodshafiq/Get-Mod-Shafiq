@@ -132,30 +132,52 @@
   <!-- Social Bar Script -->
   <script data-cfasync="false" src="https://bicea.org/14/5de69b7606bb451552f779f2c6b8d0f3"></script>
 
+  <!-- Popunder Script -->
+  <script data-cfasync="false" src="https://abscloud.org/1/bc353e25e9300f313060b8b2baa63fc4"></script>
+
   <script>
-    async function loadDownloads() {
+    const FALLBACK_ITEMS = [
+      {
+        title: "Ai Song Separator & Ai Noise Reducer",
+        version: "V1.0.0",
+        file: "Ai.Song.Separator.Ai.Noise.Reducer.apk",
+        size: "19.72 MB",
+        source: "GitHub Release",
+        url: "https://github.com/getmodshafiq/Get-Mod-Shafiq/releases/download/V1.00/Ai.Song.Separator.Ai.Noise.Reducer.apk"
+      }
+    ];
+
+    function renderItems(items) {
       const container = document.getElementById("downloads-container");
+      const list = Array.isArray(items) && items.length > 0 ? items : FALLBACK_ITEMS;
+
+      container.innerHTML = list.map(item => `
+        <div class="card">
+          <div class="badge">${item.version || "DIRECT APK"}</div>
+          <h1>${item.title || "APK Download"}</h1>
+          <p class="desc">Direct Android APK download karein.</p>
+          <div class="meta">
+            <div><span>File:</span> ${item.file || "app.apk"}</div>
+            <div><span>Size:</span> ${item.size || "N/A"}</div>
+            <div><span>Source:</span> ${item.source || "Direct Link"}</div>
+          </div>
+          <a class="btn" href="${item.url || "#"}" download="${item.file || ""}">
+            Download APK${item.size ? " (" + item.size + ")" : ""}
+          </a>
+        </div>
+      `).join("");
+    }
+
+    async function loadDownloads() {
       try {
         const res = await fetch("./links.json?v=" + Date.now());
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status);
+        }
         const items = await res.json();
-
-        container.innerHTML = items.map(item => `
-          <div class="card">
-            <div class="badge">${item.version || "DIRECT APK"}</div>
-            <h1>${item.title}</h1>
-            <p class="desc">Direct Android APK download karein.</p>
-            <div class="meta">
-              <div><span>File:</span> ${item.file || "app.apk"}</div>
-              <div><span>Size:</span> ${item.size || "N/A"}</div>
-              <div><span>Source:</span> ${item.source || "Direct Link"}</div>
-            </div>
-            <a class="btn" href="${item.url}" download="${item.file || ""}">
-              Download APK${item.size ? " (" + item.size + ")" : ""}
-            </a>
-          </div>
-        `).join("");
+        renderItems(items);
       } catch (err) {
-        container.innerHTML = `<div class="card"><p class="desc">Links load karne mein masla aaya hai.</p></div>`;
+        renderItems(FALLBACK_ITEMS);
       }
     }
 
